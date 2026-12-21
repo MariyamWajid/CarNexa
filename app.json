@@ -1,24 +1,19 @@
+
 {
   "expo": {
     "name": "CarNexa",
-    "slug": "CarNexa",
+    "slug": "carnexa",
     "version": "1.0.0",
+    "scheme": "carnexa",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router"
+    ],
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#060606"
       }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
     }
   }
 }
