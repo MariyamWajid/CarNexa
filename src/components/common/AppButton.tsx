@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
 
   secondary: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.surfaceHigh,
   },
 
   outline: {
