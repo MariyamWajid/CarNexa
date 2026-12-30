@@ -16,7 +16,7 @@ export default function AppCard({ children, style, ...rest }: AppCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.surfaceHigh,
     borderRadius: 12,
     padding: 16,
     borderWidth: 1,
