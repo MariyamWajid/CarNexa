@@ -1,118 +1,84 @@
-# CarNexa
-CarNexa is a Pakistan-focused, Android-first automotive decision-support and ownership platform that helps users make informed vehicle decisions through smart comparisons, inquiries, recommendations, and ownership-related services.
-
 # CarNexa – Your Smarter Automotive Journey
 
-## Project Description
+## 1. Project Description
 
 CarNexa is a Pakistan-focused, Android-first automotive decision-support and ownership platform that helps users make informed vehicle decisions through smart comparisons, inquiries, recommendations, and ownership-related services.
 
-## Project Overview
+## 2. Project Overview
 
-CarNexa aims to simplify the automotive decision-making process by providing users with a structured platform to explore vehicles and make informed decisions according to their needs and preferences.
+CarNexa provides a structured platform to help users explore vehicles, evaluate their options, and manage their automotive journey.
 
-The platform follows the main automotive journey:
+**Main Journey:**
 
 **DECIDE → AGREE → BUY or RENT → OWN**
 
-It also includes Special Services and Trust & Safety features to support users throughout their automotive journey.
+**Core Modules:**
 
-## Technology Stack
+- **Decide:** Vehicle discovery, comparisons, recommendations and financial estimates.
+- **Agree:** Family-based vehicle decision-making through the Decision Room.
+- **Buy:** Explore vehicle listings and send inquiries.
+- **Rent:** Explore rental options and contact providers.
+- **Own:** Manage vehicle information and ownership-related activities.
+- **Special Services:** Discover automotive services and submit inquiries.
+- **Trust & Safety:** Support verification, privacy and platform administration.
 
-The frontend is being developed using the following technologies:
+The platform also includes AI-assisted guidance through Gemini-powered Retrieval-Augmented Generation (RAG).
+
+## 3. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React Native | Cross-platform mobile application development |
-| Expo | Development and testing environment |
-| TypeScript | Type-safe application development |
-| Expo Router | File-based navigation and routing |
-| React Native StyleSheet | Component styling |
+| React Native | Mobile application development |
+| Expo | Development and testing |
+| TypeScript | Type-safe development |
+| Expo Router | Navigation and routing |
+| React Native StyleSheet | UI styling |
 | MaterialCommunityIcons | Interface icons |
-| Git & GitHub | Version control and collaborative development |
+| Node.js & Express | Backend API |
+| Supabase | Database, authentication and storage |
+| PostgreSQL & pgvector | Data management and vector search |
+| Gemini API | AI-assisted guidance |
+| Git & GitHub | Version control and collaboration |
 
-## Frontend Implementation
+## 4. Implemented Screens
 
-The frontend is being developed screen by screen according to the finalized CarNexa UI design references.
-
-### Implemented Screens
-
-#### Screen 10 – Decide Dashboard
-
-**Screen Reference:** 10  
-**Implementation File:** `app/decide/index.tsx`
-
-The Decide Dashboard serves as the main entry point to the vehicle decision-making module.
-
-**Implemented Functionality:**
-- Created the main Decide Dashboard interface.
-- Added the vehicle decision journey entry point.
-- Integrated navigation to the Vehicle Catalogue (Screen 11).
-- Applied CarNexa's dark-themed interface with gold accents.
-- Implemented the five-item bottom navigation bar.
-- Used consistent icons, labels, spacing, and active navigation styling.
-- Added mobile-friendly layout and safe-area handling.
-
-#### Screen 11 – Vehicle Catalogue
-
-**Screen Reference:** 11  
-**Implementation File:** `app/decide/catalogue.tsx`
-
-The Vehicle Catalogue allows users to explore available vehicle options through a structured catalogue interface.
-
-**Implemented Functionality:**
-- Created the Vehicle Catalogue interface.
-- Displayed vehicle listings using reusable vehicle cards.
-- Added vehicle search functionality.
-- Added catalogue filtering options.
-- Displayed vehicle images, specifications, and prices.
-- Implemented bookmark interactions for vehicle listings.
-- Added dataset source and vehicle verification indicators.
-- Integrated the bottom navigation bar with consistent styling.
-- Maintained the CarNexa dark and gold visual theme.
-
-## Supporting Components and Files
-
-The following files support the implementation of Screens 10 and 11:
-
-| File | Responsibility |
-|---|---|
-| `src/data/catalogueVehicles.ts` | Provides mock vehicle data for the catalogue. |
-| `src/features/decide/VehicleCard.tsx` | Reusable component for displaying vehicle information. |
-| `src/components/layout/BottomNavigation.tsx` | Provides the application's bottom navigation interface. |
-| `src/theme/colors.ts` | Contains shared application color definitions. |
-
-## UI Design Approach
-
-The implemented screens follow CarNexa's finalized visual design direction:
-
-- Dark interface with gold accents.
-- Consistent typography and component styling.
-- Reusable UI components.
-- Clear information hierarchy.
-- Mobile-friendly layouts.
-- Consistent navigation experience.
-
-## Current Development Status
+The frontend is being developed according to the finalized CarNexa UI designs.
 
 | Screen | Module | Status |
 |---|---|---|
 | Screen 10 | Decide Dashboard | Implemented |
 | Screen 11 | Vehicle Catalogue | Implemented |
+| Remaining Screens | Other Modules | In Progress |
 
-**Development Note:** Screens 10 and 11 currently use frontend mock data and implemented UI interactions. Backend integration and live database functionality are part of the remaining development work.
+## 5. Supporting Files
 
-## Version Control
+The frontend uses reusable components and shared resources to maintain consistency.
 
-Git and GitHub are used to manage the project source code and support collaborative development through separate feature branches.
+| Directory / File | Purpose |
+|---|---|
+| `app/` | Application screens and routes |
+| `src/components/` | Reusable UI components |
+| `src/features/` | Module-specific components |
+| `src/data/` | Frontend mock data |
+| `src/theme/` | Shared styling and colors |
+| `assets/` | Images and visual resources |
 
+## 6. Current Development Status
 
-### Frontend Update – Screen 10 & 11
+- React Native and Expo project setup completed.
+- Frontend development in progress.
+- Decide Dashboard and Vehicle Catalogue implemented.
+- Remaining screens under development.
+- Backend, database and AI integration pending.
 
-- **Screen 10 – Decide Dashboard:** Improved catalogue navigation and layout.
-- **Screen 11 – Vehicle Catalogue:** Fixed bottom spacing to keep the fourth vehicle card visible above bottom navigation.
-- Maintained consistent styling and tested on Android preview.
+**Development Approach:** The application is being developed collaboratively, with frontend screens implemented and tested before backend integration.
 
-**GitHub:** Changes committed and pushed to `feature/mariyam`. Working tree is clean.
+## 7. Version Control
 
-**Status:** Frontend updates completed; backend integration pending.
+Git and GitHub are used for source code management and team collaboration.
+
+- `main`: Integration branch.
+- `feature/mariyam`: Mariyam's development branch.
+- `feature/asma`: Asma's development branch.
+
+Completed changes are committed and pushed to individual feature branches. Integration into `main` will take place after the assigned development work is ready.
