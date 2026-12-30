@@ -1,5 +1,6 @@
 
 import React, { useMemo, useState } from 'react';
+import { useRouter } from 'expo-router';
 import {
   Alert,
   Image,
@@ -53,6 +54,7 @@ function formatPrice(price: number) {
 }
 
 export default function VehicleCatalogueScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const [search, setSearch] = useState('');
@@ -116,10 +118,7 @@ export default function VehicleCatalogueScreen() {
   };
 
   const handleViewDetails = (vehicle: CatalogueVehicle) => {
-    Alert.alert(
-      vehicle.name,
-      'Vehicle details screen will be connected in the next implementation step.'
-    );
+    router.push(`/decide/${vehicle.id}`);
   };
 
   const renderVehicle = (vehicle: CatalogueVehicle) => {
@@ -230,8 +229,7 @@ export default function VehicleCatalogueScreen() {
 
       {/* HEADER */}
       <View style={styles.header}>
-        <BackButton fallbackRoute="/decide" />
-
+<BackButton fallbackRoute="/decide/catalogue" />
         <Text style={styles.headerTitle}>
           Vehicle Catalogue
         </Text>
