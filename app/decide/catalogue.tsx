@@ -12,9 +12,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
+
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+
+import BackButton from '../../src/components/common/BackButton';
+import BottomNavigation from '../../src/components/layout/BottomNavigation';
 
 import { catalogueVehicles } from '../../src/data/catalogueVehicles';
 import type { CatalogueVehicle } from '../../src/data/catalogueVehicles';
@@ -23,7 +25,6 @@ const C = {
   background: '#060606',
   surface: '#121212',
   card: '#121212',
-  navBackground: '#0E0E0E',
   gold: '#B8860B',
   white: '#F5F5F5',
   secondary: '#A6A6A6',
@@ -52,7 +53,6 @@ function formatPrice(price: number) {
 }
 
 export default function VehicleCatalogueScreen() {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const [search, setSearch] = useState('');
@@ -71,10 +71,12 @@ export default function VehicleCatalogueScreen() {
         vehicle.fuel.toLowerCase().includes(query);
 
       const matchesBody =
-        filters.body === 'All Bodies' || vehicle.body === filters.body;
+        filters.body === 'All Bodies' ||
+        vehicle.body === filters.body;
 
       const matchesFuel =
-        filters.fuel === 'All Fuels' || vehicle.fuel === filters.fuel;
+        filters.fuel === 'All Fuels' ||
+        vehicle.fuel === filters.fuel;
 
       const matchesTransmission =
         filters.transmission === 'All Trans.' ||
@@ -120,15 +122,6 @@ export default function VehicleCatalogueScreen() {
     );
   };
 
-  const handleTabPress = (tab: string) => {
-    if (tab === 'Decide') return;
-
-    Alert.alert(
-      `${tab}`,
-      `${tab} screen will be connected when its route is implemented.`
-    );
-  };
-
   const renderVehicle = (vehicle: CatalogueVehicle) => {
     const isBookmarked = bookmarkedIds.includes(vehicle.id);
 
@@ -145,7 +138,9 @@ export default function VehicleCatalogueScreen() {
         <View style={styles.vehicleInfo}>
           <View style={styles.vehicleHeadingRow}>
             <View style={styles.vehicleHeadingContent}>
-              <Text style={styles.vehicleName}>{vehicle.name}</Text>
+              <Text style={styles.vehicleName}>
+                {vehicle.name}
+              </Text>
 
               <Text style={styles.vehicleSpecs}>
                 {vehicle.year} • {vehicle.body} • {vehicle.fuel} • {vehicle.transmission}
@@ -172,6 +167,7 @@ export default function VehicleCatalogueScreen() {
                     isBookmarked && styles.bookmarkedNotch,
                   ]}
                 />
+
                 <View
                   style={[
                     styles.bookmarkNotchRight,
@@ -183,7 +179,9 @@ export default function VehicleCatalogueScreen() {
           </View>
 
           {vehicle.note ? (
-            <Text style={styles.vehicleNote}>{vehicle.note}</Text>
+            <Text style={styles.vehicleNote}>
+              {vehicle.note}
+            </Text>
           ) : null}
 
           <View style={styles.cardFooter}>
@@ -191,7 +189,10 @@ export default function VehicleCatalogueScreen() {
               <Text style={styles.vehiclePrice}>
                 {formatPrice(vehicle.price)}
               </Text>
-              <Text style={styles.priceLabel}>Indicative Ex-Factory</Text>
+
+              <Text style={styles.priceLabel}>
+                Indicative Ex-Factory
+              </Text>
             </View>
 
             <Pressable
@@ -199,7 +200,9 @@ export default function VehicleCatalogueScreen() {
               onPress={() => handleViewDetails(vehicle)}
               accessibilityRole="button"
             >
-              <Text style={styles.detailsButtonText}>View Details</Text>
+              <Text style={styles.detailsButtonText}>
+                View Details
+              </Text>
             </Pressable>
           </View>
         </View>
@@ -219,33 +222,33 @@ export default function VehicleCatalogueScreen() {
         : 'Select Transmission';
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={styles.safeArea}
+      edges={['top', 'left', 'right']}
+    >
       <StatusBar barStyle="light-content" />
 
-      {/* Header */}
+      {/* HEADER */}
       <View style={styles.header}>
-        <Pressable
-          style={styles.backButton}
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-        >
-          <Text style={styles.backIcon}>‹</Text>
-        </Pressable>
+        <BackButton fallbackRoute="/decide" />
 
-        <Text style={styles.headerTitle}>Vehicle Catalogue</Text>
+        <Text style={styles.headerTitle}>
+          Vehicle Catalogue
+        </Text>
 
         <View style={styles.headerSpacer} />
       </View>
 
+      {/* MAIN CONTENT */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: 100 + 67 + insets.bottom },
+          { paddingBottom: 110 + insets.bottom },
         ]}
+        keyboardShouldPersistTaps="handled"
       >
-        {/* Search */}
+        {/* SEARCH */}
         <View style={styles.searchContainer}>
           <Text style={styles.searchIcon}>⌕</Text>
 
@@ -263,19 +266,22 @@ export default function VehicleCatalogueScreen() {
               onPress={() => setSearch('')}
               accessibilityRole="button"
               accessibilityLabel="Clear search"
+              hitSlop={8}
             >
               <Text style={styles.clearSearch}>×</Text>
             </Pressable>
           )}
         </View>
 
-        {/* Horizontal Filters */}
+        {/* FILTERS */}
         <View style={styles.filtersRow}>
           <Pressable
             style={styles.filterButton}
             onPress={() => setActiveFilter('body')}
           >
-            <Text style={styles.filterText}>{filters.body}</Text>
+            <Text style={styles.filterText}>
+              {filters.body}
+            </Text>
             <Text style={styles.filterArrow}>⌄</Text>
           </Pressable>
 
@@ -283,7 +289,9 @@ export default function VehicleCatalogueScreen() {
             style={styles.filterButton}
             onPress={() => setActiveFilter('fuel')}
           >
-            <Text style={styles.filterText}>{filters.fuel}</Text>
+            <Text style={styles.filterText}>
+              {filters.fuel}
+            </Text>
             <Text style={styles.filterArrow}>⌄</Text>
           </Pressable>
 
@@ -291,12 +299,14 @@ export default function VehicleCatalogueScreen() {
             style={styles.filterButton}
             onPress={() => setActiveFilter('transmission')}
           >
-            <Text style={styles.filterText}>{filters.transmission}</Text>
+            <Text style={styles.filterText}>
+              {filters.transmission}
+            </Text>
             <Text style={styles.filterArrow}>⌄</Text>
           </Pressable>
         </View>
 
-        {/* Dataset Information */}
+        {/* DATASET INFORMATION */}
         <View style={styles.datasetCard}>
           <View style={styles.datasetTopRow}>
             <View style={styles.datasetSource}>
@@ -304,11 +314,15 @@ export default function VehicleCatalogueScreen() {
                 Source: CarNexa Reference Dataset v1.2
               </Text>
 
-              <Text style={styles.datasetSubtitle}>Verified Specs</Text>
+              <Text style={styles.datasetSubtitle}>
+                Verified Specs
+              </Text>
             </View>
 
             <View style={styles.verifiedBadge}>
-              <Text style={styles.verifiedText}>✓ Verified</Text>
+              <Text style={styles.verifiedText}>
+                ✓ Verified
+              </Text>
             </View>
           </View>
 
@@ -323,34 +337,47 @@ export default function VehicleCatalogueScreen() {
           </Text>
         </View>
 
-        {/* Results Heading */}
+        {/* RESULTS HEADING */}
         <View style={styles.resultsHeader}>
           <View>
-            <Text style={styles.resultsTitle}>Available Vehicles</Text>
+            <Text style={styles.resultsTitle}>
+              Available Vehicles
+            </Text>
 
             <Text style={styles.resultsSubtitle}>
               {filteredVehicles.length} vehicles found
             </Text>
           </View>
 
-          <Pressable onPress={clearFilters}>
-            <Text style={styles.clearFiltersText}>Reset</Text>
+          <Pressable
+            onPress={clearFilters}
+            accessibilityRole="button"
+          >
+            <Text style={styles.clearFiltersText}>
+              Reset
+            </Text>
           </Pressable>
         </View>
 
-        {/* Vehicle List */}
+        {/* VEHICLE LIST */}
         {filteredVehicles.length > 0 ? (
           filteredVehicles.map(renderVehicle)
         ) : (
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>⌕</Text>
-            <Text style={styles.emptyTitle}>No vehicles found</Text>
+
+            <Text style={styles.emptyTitle}>
+              No vehicles found
+            </Text>
 
             <Text style={styles.emptyDescription}>
               Try changing your search or filters.
             </Text>
 
-            <Pressable style={styles.resetButton} onPress={clearFilters}>
+            <Pressable
+              style={styles.resetButton}
+              onPress={clearFilters}
+            >
               <Text style={styles.resetButtonText}>
                 Clear Search & Filters
               </Text>
@@ -359,77 +386,10 @@ export default function VehicleCatalogueScreen() {
         )}
       </ScrollView>
 
-      {/* Bottom Navigation - Same icon style as Screen 10 */}
-      <View
-        style={[
-          styles.bottomNavigation,
-          {
-            paddingBottom: Math.max(insets.bottom, 10),
-          },
-        ]}
-      >
-        <Pressable
-          style={styles.navItem}
-          onPress={() => handleTabPress('Home')}
-        >
-          <MaterialCommunityIcons
-            name="home-variant-outline"
-            color={C.secondary}
-            size={22}
-          />
-          <Text style={styles.inactiveNavText}>Home</Text>
-        </Pressable>
+      {/* BOTTOM NAVIGATION */}
+      <BottomNavigation activeTab="decide" />
 
-        <Pressable
-          style={styles.navItem}
-          onPress={() => handleTabPress('Decide')}
-        >
-          <MaterialCommunityIcons
-            name="cog"
-            color={C.gold}
-            size={22}
-          />
-          <Text style={styles.activeNavText}>Decide</Text>
-        </Pressable>
-
-        <Pressable
-          style={styles.navItem}
-          onPress={() => handleTabPress('Agree')}
-        >
-          <MaterialCommunityIcons
-            name="account-group"
-            color={C.secondary}
-            size={22}
-          />
-          <Text style={styles.inactiveNavText}>Agree</Text>
-        </Pressable>
-
-        <Pressable
-          style={styles.navItem}
-          onPress={() => handleTabPress('Explore')}
-        >
-          <MaterialCommunityIcons
-            name="compass-outline"
-            color={C.secondary}
-            size={22}
-          />
-          <Text style={styles.inactiveNavText}>Explore</Text>
-        </Pressable>
-
-        <Pressable
-          style={styles.navItem}
-          onPress={() => handleTabPress('Profile')}
-        >
-          <MaterialCommunityIcons
-            name="account-outline"
-            color={C.secondary}
-            size={22}
-          />
-          <Text style={styles.inactiveNavText}>Profile</Text>
-        </Pressable>
-      </View>
-
-      {/* Filter Modal */}
+      {/* FILTER MODAL */}
       <Modal
         visible={activeFilter !== null}
         transparent
@@ -442,11 +402,13 @@ export default function VehicleCatalogueScreen() {
         >
           <Pressable
             style={styles.modalContent}
-            onPress={() => {}}
+            onPress={() => { }}
           >
             <View style={styles.modalHandle} />
 
-            <Text style={styles.modalTitle}>{activeFilterTitle}</Text>
+            <Text style={styles.modalTitle}>
+              {activeFilterTitle}
+            </Text>
 
             {activeOptions.map((option) => {
               const selected =
@@ -469,7 +431,9 @@ export default function VehicleCatalogueScreen() {
                   </Text>
 
                   {selected && (
-                    <Text style={styles.optionCheck}>✓</Text>
+                    <Text style={styles.optionCheck}>
+                      ✓
+                    </Text>
                   )}
                 </Pressable>
               );
@@ -479,7 +443,9 @@ export default function VehicleCatalogueScreen() {
               style={styles.modalCloseButton}
               onPress={() => setActiveFilter(null)}
             >
-              <Text style={styles.modalCloseText}>Close</Text>
+              <Text style={styles.modalCloseText}>
+                Close
+              </Text>
             </Pressable>
           </Pressable>
         </Pressable>
@@ -503,22 +469,6 @@ const styles = StyleSheet.create({
     borderBottomColor: C.border,
   },
 
-  backButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: C.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  backIcon: {
-    color: C.white,
-    fontSize: 32,
-    lineHeight: 35,
-    marginTop: -3,
-  },
-
   headerTitle: {
     color: C.white,
     fontSize: 18,
@@ -533,6 +483,8 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 17,
+    paddingBottom: 20,
+
   },
 
   searchContainer: {
@@ -866,41 +818,6 @@ const styles = StyleSheet.create({
     color: C.background,
     fontSize: 11,
     fontWeight: '700',
-  },
-
-  /* Bottom Navigation - matched with Screen 10 */
-  bottomNavigation: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: C.navBackground,
-    borderTopWidth: 1,
-    borderTopColor: C.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingTop: 9,
-  },
-
-  navItem: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    minHeight: 45,
-  },
-
-  activeNavText: {
-    color: C.gold,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-
-  inactiveNavText: {
-    color: C.secondary,
-    fontSize: 11,
-    fontWeight: '500',
   },
 
   modalOverlay: {
