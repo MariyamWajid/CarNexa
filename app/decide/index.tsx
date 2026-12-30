@@ -1,6 +1,5 @@
 
 import React from 'react';
-
 import {
     View,
     Text,
@@ -17,21 +16,18 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-// COLORS
-// COLORS
+import BackButton from '../../src/components/common/BackButton';
+import BottomNavigation from '../../src/components/layout/BottomNavigation';
+
 const C = {
     background: '#060606',
     surface: '#121212',
-    navBackground: '#0E0E0E',
     border: '#303030',
-
     gold: '#B8860B',
-
     white: '#F5F5F5',
     grey: '#A6A6A6',
 };
 
-// FONT
 const condensedFont =
     Platform.select({
         android: 'sans-serif-condensed',
@@ -39,7 +35,6 @@ const condensedFont =
         default: 'sans-serif-condensed',
     }) ?? 'sans-serif-condensed';
 
-// ICON COMPONENT
 type IconProps = {
     name: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
     size?: number;
@@ -60,7 +55,6 @@ function Icon({
     );
 }
 
-// MAIN SCREEN
 export default function DecideDashboard() {
     const router = useRouter();
     const insets = useSafeAreaInsets();
@@ -72,6 +66,10 @@ export default function DecideDashboard() {
         );
     };
 
+    const openCatalogue = () => {
+        router.push('/decide/catalogue');
+    };
+
     return (
         <View
             style={[
@@ -79,27 +77,19 @@ export default function DecideDashboard() {
                 { paddingTop: insets.top },
             ]}
         >
-            <StatusBar
-                barStyle="light-content"
-            />
+            <StatusBar barStyle="light-content" />
 
-            {/* MAIN SCROLL CONTENT */}
             <ScrollView
+                style={{ flex: 1 }}
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.scrollContent}
+                contentContainerStyle={[
+                    styles.scrollContent,
+                    { paddingBottom: 130 + insets.bottom },
+                ]}
             >
                 {/* HEADER */}
                 <View style={styles.header}>
-                    <Pressable
-                        style={styles.backButton}
-                        onPress={() => router.replace('/')}
-                    >
-                        <Icon
-                            name="arrow-left"
-                            size={23}
-                            color={C.white}
-                        />
-                    </Pressable>
+                    <BackButton fallbackRoute="/" />
 
                     <Text style={styles.headerTitle}>
                         Decide
@@ -144,6 +134,7 @@ export default function DecideDashboard() {
                             onPress={() =>
                                 showComingSoon('Vehicle Questionnaire')
                             }
+                            accessibilityRole="button"
                         >
                             <Icon
                                 name="tune-variant"
@@ -162,7 +153,11 @@ export default function DecideDashboard() {
                 <View style={styles.shortcutRow}>
                     <Pressable
                         style={styles.shortcutCard}
-                        onPress={() => router.push('/decide/catalogue')}
+                        onPress={openCatalogue}
+                        accessibilityRole="button"
+                        accessibilityLabel="Explore Vehicle Catalogue"
+                        android_ripple={{ color: '#333333' }}
+                        hitSlop={4}
                     >
                         <Icon name="car" size={30} />
 
@@ -180,6 +175,7 @@ export default function DecideDashboard() {
                         onPress={() =>
                             showComingSoon('Decision Passport')
                         }
+                        accessibilityRole="button"
                     >
                         <Icon
                             name="card-account-details-outline"
@@ -218,10 +214,7 @@ export default function DecideDashboard() {
                             </Text>
                         </View>
 
-                        <Icon
-                            name="chevron-right"
-                            size={27}
-                        />
+                        <Icon name="chevron-right" size={27} />
                     </Pressable>
                 </View>
 
@@ -235,165 +228,55 @@ export default function DecideDashboard() {
                         <View style={styles.toolsGrid}>
                             <Pressable
                                 style={styles.toolItem}
-                                onPress={() =>
-                                    showComingSoon('3/5-Year TCO')
-                                }
+                                onPress={() => showComingSoon('3/5-Year TCO')}
                             >
-                                <Icon
-                                    name="calculator-variant-outline"
-                                    size={21}
-                                />
-                                <Text style={styles.toolText}>
-                                    3/5-Yr TCO
-                                </Text>
+                                <Icon name="calculator-variant-outline" size={21} />
+                                <Text style={styles.toolText}>3/5-Yr TCO</Text>
                             </Pressable>
 
                             <Pressable
                                 style={styles.toolItem}
-                                onPress={() =>
-                                    showComingSoon('EMI Calculator')
-                                }
+                                onPress={() => showComingSoon('EMI Calculator')}
                             >
-                                <Icon
-                                    name="cash-multiple"
-                                    size={21}
-                                />
-                                <Text style={styles.toolText}>
-                                    EMI Calculator
-                                </Text>
+                                <Icon name="cash-multiple" size={21} />
+                                <Text style={styles.toolText}>EMI Calculator</Text>
                             </Pressable>
 
                             <Pressable
                                 style={styles.toolItem}
-                                onPress={() =>
-                                    showComingSoon('Quote Analysis')
-                                }
+                                onPress={() => showComingSoon('Quote Analysis')}
                             >
-                                <Icon
-                                    name="receipt-text-outline"
-                                    size={21}
-                                />
-                                <Text style={styles.toolText}>
-                                    Quote Analysis
-                                </Text>
+                                <Icon name="receipt-text-outline" size={21} />
+                                <Text style={styles.toolText}>Quote Analysis</Text>
                             </Pressable>
 
                             <Pressable
                                 style={styles.toolItem}
-                                onPress={() =>
-                                    showComingSoon('Buy / Rent / Keep')
-                                }
+                                onPress={() => showComingSoon('Buy / Rent / Keep')}
                             >
-                                <Icon
-                                    name="scale-balance"
-                                    size={21}
-                                />
-                                <Text style={styles.toolText}>
-                                    Buy / Rent / Keep
-                                </Text>
+                                <Icon name="scale-balance" size={21} />
+                                <Text style={styles.toolText}>Buy / Rent / Keep</Text>
                             </Pressable>
                         </View>
                     </View>
                 </View>
             </ScrollView>
 
-            {/* FIXED BOTTOM NAVIGATION */}
-            <View
-                style={[
-                    styles.bottomBar,
-                    {
-                        paddingBottom: Math.max(insets.bottom, 10),
-                    },
-                ]}
-            >
-                <Pressable
-                    style={styles.tab}
-                    onPress={() => router.replace('/')}
-                >
-                    <Icon
-                        name="home-variant-outline"
-                        color={C.grey}
-                        size={22}
-                    />
-
-                    <Text style={styles.inactiveTabText}>
-                        Home
-                    </Text>
-                </Pressable>
-
-                <Pressable style={styles.tab}>
-                    <Icon
-                        name="cog"
-                        color={C.gold}
-                        size={22}
-                    />
-
-                    <Text style={styles.activeTabText}>
-                        Decide
-                    </Text>
-                </Pressable>
-
-                <Pressable
-                    style={styles.tab}
-                    onPress={() => showComingSoon('Agree')}
-                >
-                    <Icon
-                        name="account-group"
-                        color={C.grey}
-                        size={22}
-                    />
-
-                    <Text style={styles.inactiveTabText}>
-                        Agree
-                    </Text>
-                </Pressable>
-
-                <Pressable
-                    style={styles.tab}
-                    onPress={() => showComingSoon('Explore')}
-                >
-                    <Icon
-                        name="compass-outline"
-                        color={C.grey}
-                        size={22}
-                    />
-
-                    <Text style={styles.inactiveTabText}>
-                        Explore
-                    </Text>
-                </Pressable>
-
-                <Pressable
-                    style={styles.tab}
-                    onPress={() => showComingSoon('Profile')}
-                >
-                    <Icon
-                        name="account-outline"
-                        color={C.grey}
-                        size={22}
-                    />
-
-                    <Text style={styles.inactiveTabText}>
-                        Profile
-                    </Text>
-                </Pressable>
-            </View>
+            <BottomNavigation activeTab="decide" />
         </View>
     );
 }
 
-// STYLES
 const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: C.background,
     },
-
     scrollContent: {
-        paddingBottom: 20,
+        flexGrow: 1,
+        paddingBottom: 130,
     },
 
-    // HEADER
     header: {
         height: 64,
         flexDirection: 'row',
@@ -404,17 +287,6 @@ const styles = StyleSheet.create({
         borderBottomColor: C.border,
     },
 
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#1F1F1F',
-        borderWidth: 1,
-        borderColor: '#333333',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
     headerTitle: {
         color: C.gold,
         fontSize: 19,
@@ -422,7 +294,6 @@ const styles = StyleSheet.create({
         fontFamily: condensedFont,
     },
 
-    // INTRODUCTION
     introSection: {
         paddingHorizontal: 16,
         paddingTop: 25,
@@ -444,7 +315,6 @@ const styles = StyleSheet.create({
         lineHeight: 21,
     },
 
-    // HERO CARD
     heroCard: {
         marginHorizontal: 16,
         borderWidth: 1,
@@ -502,7 +372,6 @@ const styles = StyleSheet.create({
         fontWeight: '700',
     },
 
-    // QUICK ACCESS CARDS
     shortcutRow: {
         flexDirection: 'row',
         marginHorizontal: 16,
@@ -519,6 +388,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: C.border,
         justifyContent: 'space-between',
+        overflow: 'hidden',
     },
 
     shortcutTitle: {
@@ -534,7 +404,6 @@ const styles = StyleSheet.create({
         fontSize: 13,
     },
 
-    // SECTIONS
     section: {
         marginHorizontal: 16,
         marginTop: 27,
@@ -549,7 +418,6 @@ const styles = StyleSheet.create({
         lineHeight: 25,
     },
 
-    // RECENT COMPARISON
     recentCard: {
         minHeight: 82,
         backgroundColor: C.surface,
@@ -579,7 +447,6 @@ const styles = StyleSheet.create({
         lineHeight: 18,
     },
 
-    // DECISION TOOLS
     toolsCard: {
         backgroundColor: C.surface,
         borderRadius: 16,
@@ -614,36 +481,5 @@ const styles = StyleSheet.create({
         color: C.grey,
         fontSize: 13,
         flexShrink: 1,
-    },
-
-    // BOTTOM NAVIGATION
-    bottomBar: {
-        backgroundColor: C.navBackground,
-        borderTopWidth: 1,
-        borderTopColor: C.border,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-around',
-        paddingTop: 9,
-    },
-
-    tab: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 4,
-        minHeight: 45,
-    },
-
-    activeTabText: {
-        color: C.gold,
-        fontSize: 11,
-        fontWeight: '700',
-    },
-
-    inactiveTabText: {
-        color: C.grey,
-        fontSize: 11,
-        fontWeight: '500',
     },
 });
