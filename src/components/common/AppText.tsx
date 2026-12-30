@@ -16,10 +16,11 @@ export default function AppText({
   style,
   ...rest
 }: AppTextProps) {
+
   const fontWeight =
     weight === 'medium' ? '500' :
-    weight === 'semibold' ? '600' :
-    weight;
+      weight === 'semibold' ? '600' :
+        weight;
 
   return (
     <Text
