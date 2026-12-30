@@ -105,3 +105,14 @@ The implemented screens follow CarNexa's finalized visual design direction:
 ## Version Control
 
 Git and GitHub are used to manage the project source code and support collaborative development through separate feature branches.
+
+
+### Frontend Update – Screen 10 & 11
+
+- **Screen 10 – Decide Dashboard:** Improved catalogue navigation and layout.
+- **Screen 11 – Vehicle Catalogue:** Fixed bottom spacing to keep the fourth vehicle card visible above bottom navigation.
+- Maintained consistent styling and tested on Android preview.
+
+**GitHub:** Changes committed and pushed to `feature/mariyam`. Working tree is clean.
+
+**Status:** Frontend updates completed; backend integration pending.
