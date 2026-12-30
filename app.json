@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "CarNexa",
@@ -8,12 +7,25 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash/carnexa-logo.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#060606",
+          "dark": {
+            "backgroundColor": "#060606"
+          }
+        }
+      ]
     ],
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#060606"
-      }
+      },
+      "package": "com.anonymous.carnexa"
     }
   }
 }
