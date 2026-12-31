@@ -1,8 +1,9 @@
 
 import { useState } from 'react';
+import { useRouter } from 'expo-router';
+
 import { colors } from '../src/theme/colors';
 import {
-    Alert,
     Image,
     ImageBackground,
     Pressable,
@@ -81,6 +82,7 @@ export default function OnboardingScreen() {
     const imageTopSpacing = height * (
         isCompareSlide ? 0.18 : 0.15
     );
+    const router = useRouter();
 
     // -----------------------------------------
     // NAVIGATION
@@ -90,10 +92,7 @@ export default function OnboardingScreen() {
         if (!isLastSlide) {
             setCurrentSlide((previous) => previous + 1);
         } else {
-            Alert.alert(
-                'Welcome to CarNexa',
-                'Your Home screen will be connected here.'
-            );
+            router.replace('/guest-landing');
         }
     };
 
