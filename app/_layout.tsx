@@ -6,6 +6,7 @@ export default function RootLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
+        animation: 'none',
         contentStyle: {
           backgroundColor: '#060606',
         },
