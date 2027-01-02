@@ -1,13 +1,13 @@
 
-import React from 'react';
 import {
   View,
   Text,
   TextInput,
   StyleSheet,
-  TextInputProps,
-  ViewStyle,
-  TextStyle,
+  type TextInputProps,
+  type StyleProp,
+  type ViewStyle,
+  type TextStyle,
 } from 'react-native';
 import { colors } from '../../theme/colors';
 
@@ -17,8 +17,8 @@ type AppInputProps = {
   value: string;
   onChangeText: (text: string) => void;
   keyboardType?: TextInputProps['keyboardType'];
-  containerStyle?: ViewStyle;
-  inputStyle?: TextStyle;
+  containerStyle?: StyleProp<ViewStyle>;
+  inputStyle?: StyleProp<TextStyle>;
 };
 
 export default function AppInput({

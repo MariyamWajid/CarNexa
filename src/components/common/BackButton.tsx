@@ -5,7 +5,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
 type BackButtonProps = {
-  fallbackRoute: '/' | '/decide' | '/decide/catalogue';
+  fallbackRoute:
+    | '/'
+    | '/decide'
+    | '/decide/catalogue'
+    | '/guest-landing';
 };
 
 export default function BackButton({
