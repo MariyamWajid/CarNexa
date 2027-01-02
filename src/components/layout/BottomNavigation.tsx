@@ -22,6 +22,7 @@ type TabName = 'home' | 'decide' | 'agree' | 'explore' | 'profile';
 
 type BottomNavigationProps = {
   activeTab: TabName;
+  onTabPress?: (tab: TabName) => void;
 };
 
 const tabs: {
@@ -29,40 +30,26 @@ const tabs: {
   label: string;
   icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 }[] = [
-  {
-    name: 'home',
-    label: 'Home',
-    icon: 'home-variant-outline',
-  },
-  {
-    name: 'decide',
-    label: 'Decide',
-    icon: 'brain',
-  },
-  {
-    name: 'agree',
-    label: 'Agree',
-    icon: 'account-group',
-  },
-  {
-    name: 'explore',
-    label: 'Explore',
-    icon: 'compass-outline',
-  },
-  {
-    name: 'profile',
-    label: 'Profile',
-    icon: 'account-outline',
-  },
+  { name: 'home', label: 'Home', icon: 'home-variant-outline' },
+  { name: 'decide', label: 'Decide', icon: 'brain' },
+  { name: 'agree', label: 'Agree', icon: 'account-group' },
+  { name: 'explore', label: 'Explore', icon: 'compass-outline' },
+  { name: 'profile', label: 'Profile', icon: 'account-outline' },
 ];
 
 export default function BottomNavigation({
   activeTab,
+  onTabPress,
 }: BottomNavigationProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const handleNavigation = (tab: TabName) => {
+    if (onTabPress) {
+      onTabPress(tab);
+      return;
+    }
+
     if (tab === 'home') {
       router.replace('/');
     } else if (tab === 'decide') {
@@ -79,9 +66,7 @@ export default function BottomNavigation({
     <View
       style={[
         styles.bottomBar,
-        {
-          paddingBottom: Math.max(insets.bottom, 10),
-        },
+        { paddingBottom: Math.max(insets.bottom, 10) },
       ]}
     >
       {tabs.map((tab) => {

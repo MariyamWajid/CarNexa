@@ -1,5 +1,14 @@
 
-import { View, Text, TextInput, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  type TextInputProps,
+  type StyleProp,
+  type ViewStyle,
+  type TextStyle,
+} from 'react-native';
 import { colors } from '../../theme/colors';
 
 type AppInputProps = {
@@ -7,6 +16,9 @@ type AppInputProps = {
   placeholder: string;
   value: string;
   onChangeText: (text: string) => void;
+  keyboardType?: TextInputProps['keyboardType'];
+  containerStyle?: StyleProp<ViewStyle>;
+  inputStyle?: StyleProp<TextStyle>;
 };
 
 export default function AppInput({
@@ -14,17 +26,21 @@ export default function AppInput({
   placeholder,
   value,
   onChangeText,
+  keyboardType = 'default',
+  containerStyle,
+  inputStyle,
 }: AppInputProps) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <Text style={styles.label}>{label}</Text>
 
       <TextInput
-        style={styles.input}
+        style={[styles.input, inputStyle]}
         placeholder={placeholder}
         placeholderTextColor={colors.secondary}
         value={value}
         onChangeText={onChangeText}
+        keyboardType={keyboardType}
       />
     </View>
   );
