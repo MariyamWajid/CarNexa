@@ -184,7 +184,7 @@ const tabs: {
     {
       name: 'decide',
       label: 'Decide',
-      icon: 'head-lightbulb-outline',
+      icon: 'brain',
     },
     {
       name: 'agree',

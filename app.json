@@ -12,7 +12,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash/carnexa-logo.png",
-          "imageWidth": 120,
+          "imageWidth": 72,
           "resizeMode": "contain",
           "backgroundColor": "#060606",
           "dark": {
@@ -26,6 +26,16 @@
         "backgroundColor": "#060606"
       },
       "package": "com.anonymous.carnexa"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "949a3635-0e7c-4d36-8c56-194cfec48cc9"
+      }
     }
   }
 }

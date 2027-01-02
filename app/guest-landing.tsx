@@ -33,7 +33,7 @@ const exploreItems = [
     {
         title: 'DECIDE',
         description: 'Explore vehicle catalogue & options.',
-        icon: 'head-lightbulb-outline',
+        icon: 'brain',
     },
     {
         title: 'BUY / SELL',

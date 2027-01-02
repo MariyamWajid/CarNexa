@@ -14,8 +14,7 @@ import {
 export default function SplashScreen() {
   const router = useRouter();
 
-  // Animation values
-  const logoOpacity = useRef(new Animated.Value(0)).current;
+  const logoOpacity = useRef(new Animated.Value(1)).current;
   const logoPosition = useRef(new Animated.Value(0)).current;
 
   const wordmarkOpacity = useRef(new Animated.Value(0)).current;
@@ -26,7 +25,6 @@ export default function SplashScreen() {
   const loadingOpacity = useRef(new Animated.Value(0)).current;
   const loadingPosition = useRef(new Animated.Value(0)).current;
 
-  // Yellow loading fill width
   const loadingWidth = loadingPosition.interpolate({
     inputRange: [0, 50],
     outputRange: ['0%', '50%'],
@@ -35,14 +33,8 @@ export default function SplashScreen() {
   useEffect(() => {
     const splashAnimation = Animated.sequence([
 
-      // Stage 1: Show C logo
-      Animated.timing(logoOpacity, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
 
-      // Stage 2: Move logo and show wordmark
+      // Stage 2: Logo slides left WITHOUT changing its size
       Animated.parallel([
         Animated.timing(logoPosition, {
           toValue: -77,
@@ -64,14 +56,14 @@ export default function SplashScreen() {
         }),
       ]),
 
-      // Stage 3: Show tagline
+      // Stage 3: Tagline appears
       Animated.timing(taglineOpacity, {
         toValue: 1,
         duration: 1000,
         useNativeDriver: true,
       }),
 
-      // Stage 4: Show and fill loading bar halfway
+      // Stage 4: Loading bar
       Animated.parallel([
         Animated.timing(loadingOpacity, {
           toValue: 1,
@@ -87,7 +79,6 @@ export default function SplashScreen() {
         }),
       ]),
 
-      // Keep final splash visible briefly
       Animated.delay(600),
     ]);
 
@@ -115,12 +106,8 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
 
-      {/* Main brand area */}
       <View style={styles.content}>
-
-        {/* Logo and wordmark */}
         <View style={styles.brandRow}>
-
           <Animated.Image
             source={require('../assets/images/splash/carnexa-logo.png')}
             style={[
@@ -144,42 +131,31 @@ export default function SplashScreen() {
             ]}
             resizeMode="contain"
           />
-
         </View>
 
-        {/* Tagline */}
         <Animated.Text
           style={[
             styles.tagline,
-            {
-              opacity: taglineOpacity,
-            },
+            { opacity: taglineOpacity },
           ]}
         >
           Your next drive, simplified.
         </Animated.Text>
-
       </View>
 
-      {/* Bottom loading bar */}
       <Animated.View
         style={[
           styles.loadingTrack,
-          {
-            opacity: loadingOpacity,
-          },
+          { opacity: loadingOpacity },
         ]}
       >
         <Animated.View
           style={[
             styles.loadingFill,
-            {
-              width: loadingWidth,
-            },
+            { width: loadingWidth },
           ]}
         />
       </Animated.View>
-
     </View>
   );
 }
@@ -204,6 +180,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
+  // Fixed dimensions throughout the animation
   logo: {
     position: 'absolute',
     left: 77,
