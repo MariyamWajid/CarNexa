@@ -131,9 +131,7 @@ export default function DecideDashboard() {
 
                         <Pressable
                             style={styles.primaryButton}
-                            onPress={() =>
-                                showComingSoon('Vehicle Questionnaire')
-                            }
+                            onPress={() => router.push('/decide/questionnaire')}
                             accessibilityRole="button"
                         >
                             <Icon
@@ -406,7 +404,7 @@ const styles = StyleSheet.create({
 
     section: {
         marginHorizontal: 16,
-        marginTop: 27,
+        marginTop: 37,
     },
 
     sectionTitle: {
@@ -414,7 +412,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: '700',
         fontFamily: condensedFont,
-        marginBottom: 13,
+        marginBottom: 18,
         lineHeight: 25,
     },
 
@@ -444,7 +442,7 @@ const styles = StyleSheet.create({
     recentDescription: {
         color: C.grey,
         fontSize: 12,
-        lineHeight: 18,
+        lineHeight: 28,
     },
 
     toolsCard: {
